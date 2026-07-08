@@ -24,6 +24,7 @@ const (
 var errIncomplete = errors.New("missing or incomplete part")
 
 type transfer struct {
+	Bucket         string
 	ID, Key, Name  string
 	Size           int64
 	Expires        time.Time

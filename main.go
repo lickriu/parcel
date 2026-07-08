@@ -32,6 +32,13 @@ func main() {
 		log.Fatal(err)
 	}
 	s := &server{data: disk(root), store: disk(root)}
+	if name := os.Getenv("S3_BUCKET"); name != "" {
+		backend, err := newBucket(name)
+		if err != nil {
+			log.Fatal(err)
+		}
+		s.store = backend
+	}
 	go func() {
 		for {
 			s.cleanup()
@@ -136,7 +143,7 @@ func (s *server) handle(w http.ResponseWriter, r *http.Request) {
 			unlock()
 		}
 	}()
-	t, err := s.data.load(id)
+	t, err := s.load(id)
 	if errors.Is(err, os.ErrNotExist) {
 		http.NotFound(w, r)
 		return
@@ -240,7 +247,7 @@ func (s *server) cleanup() {
 			continue
 		}
 		unlock := s.lock(dir.Name())
-		t, err := s.data.load(dir.Name())
+		t, err := s.load(dir.Name())
 		if err == nil && !time.Now().Before(t.Expires) {
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			if err = s.erase(ctx, t); err != nil {
@@ -250,4 +257,17 @@ func (s *server) cleanup() {
 		}
 		unlock()
 	}
+}
+
+// Different storage configurations can share a data directory without sharing objects.
+func (s *server) load(id string) (*transfer, error) {
+	t, err := s.data.load(id)
+	if err != nil {
+		return nil, err
+	}
+	remote, ok := s.store.(*bucket)
+	if (ok && *remote.name != t.Bucket) || (!ok && t.Bucket != "") {
+		return nil, os.ErrNotExist
+	}
+	return t, nil
 }
