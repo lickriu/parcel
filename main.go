@@ -67,6 +67,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("PUT /api/files/{id}/parts/{part}", s.handle)
 	mux.HandleFunc("POST /api/files/{id}/finish", s.handle)
 	mux.HandleFunc("GET /api/files/{id}/download", s.handle)
+	mux.HandleFunc("GET /api/files/{id}/preview", s.handle)
 	mux.HandleFunc("GET /api/config", func(w http.ResponseWriter, r *http.Request) {
 		_, local := s.store.(disk)
 		jsonReply(w, map[string]any{"local": local, "maxSize": maxSize, "chunkSize": chunkSize})
@@ -165,7 +166,14 @@ func (s *server) handle(w http.ResponseWriter, r *http.Request) {
 		// Long downloads must not hold a lock across other uploads.
 		unlock()
 		unlock = nil
-		if strings.HasSuffix(r.URL.Path, "/download") {
+		if strings.HasSuffix(r.URL.Path, "/preview") {
+			if !t.Preview {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", "image/jpeg")
+			http.ServeFile(w, r, s.data.path(id, "preview.jpg"))
+		} else if strings.HasSuffix(r.URL.Path, "/download") {
 			if err := s.store.download(w, r, t); err != nil {
 				fail(w, err)
 			}
@@ -207,6 +215,7 @@ func (s *server) handle(w http.ResponseWriter, r *http.Request) {
 		err = local.put(t, n, r.Body)
 	case strings.HasSuffix(r.URL.Path, "/finish"):
 		if err = s.store.finish(ctx, t); err == nil {
+			t.Preview = s.preview(ctx, t)
 			t.Ready = true
 			t.Expires = time.Now().Add(t.Lifetime)
 			err = s.data.save(t)
