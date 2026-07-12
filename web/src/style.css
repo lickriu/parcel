@@ -1,0 +1,283 @@
+:root {
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #202c48;
+  background: #f6f5ee;
+  --blue: #294ec3;
+  --muted: #626a7d;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--blue);
+  font-weight: 550;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #f09930;
+  outline-offset: 3px;
+}
+main {
+  width: min(550px, calc(100% - 32px));
+  margin: clamp(30px, 10vh, 104px) auto 32px;
+}
+header,
+header a,
+.duration,
+.actions,
+.link,
+.status,
+.primary {
+  display: flex;
+  align-items: center;
+}
+header,
+.duration,
+.actions {
+  justify-content: space-between;
+}
+header {
+  margin: 0 3px 20px;
+}
+header a {
+  font:
+    700 28px Georgia,
+    serif;
+  letter-spacing: -1px;
+  color: inherit;
+  gap: 8px;
+}
+header img {
+  width: 34px;
+}
+.status {
+  color: var(--muted);
+  gap: 7px;
+  font-size: 13px;
+}
+.status:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28875d;
+}
+section {
+  border: 1px solid #dadbd4;
+  background: white;
+  border-radius: 22px;
+  padding: 34px;
+  box-shadow:
+    0 3px 1px #26322508,
+    0 14px 45px #202c4807;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+p {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 15px;
+}
+.drop,
+.receipt {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-height: 226px;
+  background: #f8f9fd;
+  border-radius: 14px;
+  border: 1.5px dashed #aebada;
+  margin: 24px auto;
+  padding: 22px 12px;
+  color: inherit;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.drop:not(:disabled):hover,
+.drop.hover {
+  background: #eff3ff;
+  border-color: var(--blue);
+  text-decoration: none;
+}
+.drop > * {
+  pointer-events: none;
+}
+.parcel {
+  width: 180px;
+  margin-bottom: 9px;
+}
+strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+u {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+.drop span,
+.receipt span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.duration,
+.actions {
+  font-size: 14px;
+}
+.duration b {
+  font-weight: 550;
+}
+.duration div {
+  display: flex;
+  gap: 4px;
+  background: #f0f1f5;
+  padding: 3px;
+  border-radius: 9px;
+}
+.duration button {
+  padding: 6px 14px;
+  color: var(--muted);
+  border-radius: 7px;
+  font-weight: 500;
+}
+.duration button[aria-pressed='true'] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #16275325;
+  font-weight: 600;
+}
+.primary {
+  width: 100%;
+  border-radius: 10px;
+  background: var(--blue);
+  padding: 13px;
+  color: white;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 24px;
+  white-space: nowrap;
+}
+.primary span {
+  font-size: 21px;
+  line-height: 1;
+}
+.primary:disabled {
+  background: #e5eaf6;
+  color: #697897;
+}
+.primary:not(:disabled):hover {
+  background: #193da8;
+  text-decoration: none;
+}
+.link {
+  gap: 10px;
+}
+.link input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #f8f9fd;
+  border: 1px solid #ccd2da;
+  border-radius: 10px;
+}
+.link .primary {
+  margin: 0;
+  width: auto;
+  padding-inline: 22px;
+}
+.actions {
+  margin-top: 20px;
+}
+.danger,
+[role='alert'] {
+  color: #ad301a;
+}
+.preview {
+  max-width: 100%;
+  max-height: 255px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+progress {
+  width: 100%;
+  accent-color: var(--blue);
+  margin: 14px 0 16px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+}
+@media (max-width: 530px) {
+  main {
+    margin-top: 28px;
+  }
+  section {
+    padding: 22px 18px;
+  }
+  .duration {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .duration button {
+    flex: 1;
+    padding-inline: 2px;
+  }
+  .drop,
+  .receipt {
+    margin: 18px auto;
+    min-height: 196px;
+  }
+  .parcel {
+    width: 150px;
+  }
+  .link .primary {
+    padding-inline: 12px;
+  }
+  .receipt span {
+    text-align: center;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
