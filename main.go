@@ -74,7 +74,7 @@ func (s *server) routes() http.Handler {
 	})
 	mux.HandleFunc("/api/", http.NotFound)
 	mux.HandleFunc("GET /f/{id}", func(w http.ResponseWriter, r *http.Request) { http.ServeFile(w, r, "web/dist/index.html") })
-	mux.Handle("GET /", http.FileServer(http.Dir("web/dist")))
+	mux.Handle("/", http.FileServer(http.Dir("web/dist")))
 	return http.NewCrossOriginProtection().Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
