@@ -1,4 +1,4 @@
-module file-storage-system
+module parcel
 
 go 1.25.0
 

@@ -3,5 +3,5 @@ web/node_modules/
 web/dist/
 .env
 .DS_Store
-/file-storage-system
+/parcel
 *.log
