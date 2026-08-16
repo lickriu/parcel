@@ -163,6 +163,10 @@ func TestPresigning(t *testing.T) {
 		t.Fatal(part.URL)
 	}
 	call(t, s, "POST", path+"/finish", key, nil, 204)
+	head := call(t, s, "HEAD", path+"/download", "", nil, 200)
+	if head.Header().Get("Content-Length") != "5" || head.Header().Get("Location") != "" || head.Body.Len() != 0 {
+		t.Fatalf("expected metadata without a redirect: %v", head.Header())
+	}
 	redirect := call(t, s, "GET", path+"/download", "", nil, 302)
 	location, err := url.Parse(redirect.Header().Get("Location"))
 	if err != nil {

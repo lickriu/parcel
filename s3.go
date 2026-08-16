@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -92,6 +93,15 @@ func (b *bucket) open(ctx context.Context, t *transfer) (io.ReadCloser, error) {
 }
 
 func (b *bucket) download(w http.ResponseWriter, r *http.Request, t *transfer) error {
+	// A GET signature isn't valid for HEAD. We already checked the size against
+	// every part in S3, so link previews can use the saved metadata.
+	if r.Method == http.MethodHead {
+		w.Header().Set("Content-Disposition", t.disposition())
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Content-Length", strconv.FormatInt(t.Size, 10))
+		w.WriteHeader(http.StatusOK)
+		return nil
+	}
 	// Re-sign on every download so a saved share link survives AWS session credential rotation.
 	valid := min(5*time.Minute, time.Until(t.Expires))
 	if valid < time.Second {
